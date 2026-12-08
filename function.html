@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            color: #3730a3;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+            width: 80%;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #4338ca;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #312e81;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2ff;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <p>Enter Student Information</p>
+
+    <input type="text" id="studentName"
+        placeholder="Enter Student Name">
+
+    <input type="number" id="studentMarks"
+        placeholder="Enter Marks">
+
+    <button onclick="showStudent()">Show Result</button>
+
+    <div id="output">
+        Student result will appear here.
+    </div>
+
+</div>
+
+
+<script>
+
+function welcome() {
+
+    console.log("Welcome to Student Management System!");
+
+}
+
+welcome();
+
+function studentInfo(name, semester) {
+
+    console.log("Student Name: " + name);
+    console.log("Semester: " + semester);
+
+}
+
+studentInfo("Hina", 6);
+
+
+function calculatePercentage(marks, totalMarks) {
+
+    return (marks / totalMarks) * 100;
+
+}
+
+let percentage = calculatePercentage(85, 100);
+
+console.log("Percentage: " + percentage + "%");
+
+
+
+const calculateBonus = function(marks) {
+
+    return marks + 5;
+
+};
+
+console.log("Bonus Marks:", calculateBonus(80));
+
+
+const calculateGrade = (percentage) => {
+
+    if (percentage >= 80) {
+        return "A Grade";
+    }
+
+    else if (percentage >= 70) {
+        return "B Grade";
+    }
+
+    else if (percentage >= 50) {
+        return "C Grade";
+    }
+
+    else {
+        return "Fail";
+    }
+
+};
+
+console.log("Grade:", calculateGrade(85));
+
+
+function universityInfo(university = "NUML") {
+
+    console.log("University: " + university);
+
+}
+
+universityInfo();
+
+universityInfo("COMSATS");
+
+
+// ======================================
+// 7. REST PARAMETERS
+// ======================================
+
+function calculateTotal(...marks) {
+
+    let total = 0;
+
+    for (let mark of marks) {
+
+        total = total + mark;
+
+    }
+
+    return total;
+
+}
+
+console.log("Total Marks:", calculateTotal(80, 75, 90));
+
+
+// ======================================
+// 8. SPREAD OPERATOR
+// ======================================
+
+let subjects = ["JavaScript", "HTML", "CSS"];
+
+let allSubjects = [...subjects, "React"];
+
+console.log("All Subjects:", allSubjects);
+
+
+// ======================================
+// 9. CALLBACK FUNCTION
+// ======================================
+
+function processResult(name, callback) {
+
+    console.log("Processing result for " + name);
+
+    callback();
+
+}
+
+function resultMessage() {
+
+    console.log("Result calculated successfully!");
+
+}
+
+processResult("Hina", resultMessage);
+
+
+// ======================================
+// 10. COMPLETE STUDENT RESULT
+// ======================================
+
+function showStudent() {
+
+    // Get input values
+
+    let name = document.getElementById("studentName").value;
+
+    let marks = Number(document.getElementById("studentMarks").value);
+
+    // Validation
+
+    if (name.trim() === "" || marks < 0 || marks > 100 ||
+        document.getElementById("studentMarks").value === "") {
+
+        alert("Please enter a valid name and marks between 0 and 100!");
+
+        return;
+
+    }
+
+    // Calculate percentage
+
+    let resultPercentage = calculatePercentage(marks, 100);
+
+    // Calculate grade
+
+    let grade = calculateGrade(resultPercentage);
+
+    // Show result
+
+    document.getElementById("output").innerHTML =
+
+        "<h3>Student Result</h3>" +
+
+        "Name: " + name + "<br>" +
+
+        "Marks: " + marks + "/100<br>" +
+
+        "Percentage: " + resultPercentage + "%<br>" +
+
+        "Grade: " + grade;
+
+}
+
+</script>
+
+</body>
+</html>
